@@ -1,5 +1,7 @@
 # Skills que viven en otros repos de GitHub. Una por línea:
 # <url del repo> <carpeta de la skill dentro del repo, o . si es la raíz> <nombre de la skill>
+# Con * en la carpeta (p. ej. skills/*) se instalan todas las subcarpetas que tengan SKILL.md, cada una con su nombre.
 https://github.com/lemomo-ai/lemo-opuscar.git plugin/skills/lemo-opuscar lemo-opuscar
 https://github.com/patch-gg/pixelfx.git skills/pixelfx pixelfx
 https://github.com/Vincentwei1021/video-shotcraft.git . video-shotcraft
+https://github.com/CloudAI-X/threejs-skills.git skills/* threejs-skills

@@ -7,7 +7,12 @@ for s in "$DIR"/skills/*/; do n=$(basename "$s"); rm -rf "$S/$n"; cp -r "$s" "$S
 T=$(mktemp -d)
 grep -vE '^\s*(#|$)' "$DIR/external.txt" | while read -r url path name; do
   if git clone -q --depth 1 "$url" "$T/$name"; then
-    rm -rf "$T/$name/.git" "$S/$name"; cp -r "$T/$name/$path" "$S/$name"
+    rm -rf "$T/$name/.git"
+    case "$path" in
+      *'*'*) for d in "$T/$name"/$path; do [ -f "$d/SKILL.md" ] || continue
+               b=$(basename "$d"); rm -rf "$S/$b"; cp -r "$d" "$S/$b"; done ;;
+      *) rm -rf "$S/$name"; cp -r "$T/$name/$path" "$S/$name" ;;
+    esac
   else echo "! no se pudo descargar $url"; fi
 done
 rm -rf "$T"

@@ -17,3 +17,4 @@ Para añadir una: carpeta `skills/<nombre>/SKILL.md`, o una línea en `external.
 | lemo-opuscar | Cortos hechos en código con estilos visuales (externo) |
 | pixelfx | Efectos y sprites pixel art (externo) |
 | video-shotcraft | Vídeos promocionales de producto con Remotion (externo) |
+| threejs-* (13) | Three.js r186, React Three Fiber 9 + drei, materiales PBR, luces, cargadores glTF, postprocesado, rendimiento (externo, CloudAI-X/threejs-skills) |
