@@ -18,3 +18,5 @@ Para añadir una: carpeta `skills/<nombre>/SKILL.md`, o una línea en `external.
 | pixelfx | Efectos y sprites pixel art (externo) |
 | video-shotcraft | Vídeos promocionales de producto con Remotion (externo) |
 | threejs-* (13) | Three.js r186, React Three Fiber 9 + drei, materiales PBR, luces, cargadores glTF, postprocesado, rendimiento (externo, CloudAI-X/threejs-skills) |
+| chatterbox-tts | Voces naturales y clonación de voz offline en 23 idiomas (español incluido), con verificación por Whisper |
+| rocketbox-avatars | Personas 3D realistas (Microsoft Rocketbox, MIT) a GLB animado para three.js |
