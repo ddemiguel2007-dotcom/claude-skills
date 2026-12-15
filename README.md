@@ -1,6 +1,8 @@
 # claude-skills
 
-Skills propias de Claude Code. `sh install.sh` las copia a `~/.claude/skills`, donde valen para todos los proyectos.
+Skills de Claude Code para todas las sesiones. `sh install.sh` copia a `~/.claude/skills` las de `skills/` y descarga las de `external.txt`.
+
+Para añadir una: carpeta `skills/<nombre>/SKILL.md`, o una línea en `external.txt` si vive en otro repo.
 
 | Skill | Para qué |
 |---|---|
@@ -12,3 +14,6 @@ Skills propias de Claude Code. `sh install.sh` las copia a `~/.claude/skills`, d
 | manim | Animaciones estilo 3Blue1Brown (manimgl) |
 | librosa | Análisis de audio y sincronizar vídeo con música |
 | react-three-rapier | Físicas en React Three Fiber |
+| lemo-opuscar | Cortos hechos en código con estilos visuales (externo) |
+| pixelfx | Efectos y sprites pixel art (externo) |
+| video-shotcraft | Vídeos promocionales de producto con Remotion (externo) |

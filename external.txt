@@ -1,0 +1,5 @@
+# Skills que viven en otros repos de GitHub. Una por línea:
+# <url del repo> <carpeta de la skill dentro del repo, o . si es la raíz> <nombre de la skill>
+https://github.com/lemomo-ai/lemo-opuscar.git plugin/skills/lemo-opuscar lemo-opuscar
+https://github.com/patch-gg/pixelfx.git skills/pixelfx pixelfx
+https://github.com/Vincentwei1021/video-shotcraft.git . video-shotcraft
