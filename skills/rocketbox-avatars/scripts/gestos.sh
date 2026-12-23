@@ -1,0 +1,9 @@
+S=/tmp/claude-0/s/619966634053/scratchpad; A=$S/rbx/Assets/Animations/all_animations_max_motextr_static; X=$S/rbx/Assets/Animations/all_animations_max_motextr_xyz; T=/home/user/expediente/tools/3d
+g=$1; R=$2
+if [ $g = m ]; then EN="enfado1=$X/m_gestic_talk_angry_01.max.fbx:0:16 firme1=$X/m_gestic_talk_self_assured_01.max.fbx:0:16"; NE="nervioso1=$A/m_gestic_talk_nervous_01.max.fbx:1:14 nervioso2=$A/m_gestic_talk_nervous_01.max.fbx:14:25"; HA="habla1=$A/m_gestic_talk_neutral_01.max.fbx:5:17 habla2=$A/m_gestic_talk_neutral_02.max.fbx:3:19 habla3=$A/m_gestic_talk_neutral_03.max.fbx:1:17 habla4=$A/m_gestic_talk_relaxed_02.max.fbx:1:17"
+else EN="enfado1=$A/f_gestic_talk_angry_01.max.fbx:1:17 firme1=$A/f_gestic_talk_self-assured_01.max.fbx:0:16"; NE="nervioso1=$A/f_gestic_talk_nervous_02.max.fbx:1:13 nervioso2=$A/f_gestic_talk_nervous_01.max.fbx:14:26"; HA="habla1=$A/f_gestic_talk_neutral_01.max.fbx:3:13 habla2=$A/f_gestic_talk_relaxed_02.max.fbx:2:17 habla3=$A/f_gestic_talk_neutral_03.max.fbx:3:19 habla4=$A/f_gestic_talk_relaxed_01.max.fbx:1:16"; fi
+blender -b --factory-startup --python $T/gestos.py -- $R $S/cara/gestos-$g.raw.glb reposo=$A/${g}_idle_neutral_02.max.fbx:0:12 reposo2=$A/${g}_idle_breathe_02.max.fbx:0:10 reposo_nervioso=$A/${g}_idle_nervous_01.max.fbx:0:16 \
+ escucha=$A/${g}_gestic_listen_neutral_01.max.fbx:0:14 escucha_triste=$A/${g}_gestic_listen_sad_01.max.fbx:0:14 escucha_enfado=$A/${g}_gestic_listen_angry_01.max.fbx:0:14 escucha_nervioso=$A/${g}_gestic_listen_nervous_01.max.fbx:0:14 \
+ $HA \
+ $NE triste1=$A/${g}_gestic_talk_sad_01.max.fbx:0:16 triste2=$A/${g}_gestic_talk_sad_01.max.fbx:15:29 $EN \
+ niega=$A/${g}_gestic_listen_deny_01.max.fbx:0:4 asiente=$A/${g}_gestic_listen_accept_01.max.fbx:0:4 hombros=$A/${g}_gestic_shrug_02.max.fbx:0:5 piensa=$A/${g}_gestic_thoughtful_01.max.fbx:0:9 2>&1 | grep -i "^gesto\|traceback\|error:\|listo"

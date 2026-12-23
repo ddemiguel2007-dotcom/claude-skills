@@ -38,3 +38,12 @@ useEffect(() => { actions.idle_neutral_01?.reset().fadeIn(0.4).play(); }, [actio
 Play a gesture once (`setLoop(LoopOnce)`, `clampWhenFinished`), cross-fade back to idle. Configure meshopt decoding in `useGLTF` (drei does it by default).
 
 Rocketbox meshes are mid-poly (≈10–15k tris) with 2k textures: fine for 1–6 on screen on phones; for crowds, reduce texture size to 512 and share materials.
+
+## Talking faces and natural acting (lip sync, gaze, chained gestures)
+Every avatar also ships `<Name>_facial.fbx`. Do **not** open the mouth by rotating the jaw bone each frame: three's mixer does not rewrite bones whose value has not changed, so the rotation accumulates and the mouth jams open. Use morph targets.
+1. `blender -b --factory-startup --python scripts/cara.py -- X_facial.fbx out.glb` → no clips, 14 visemes (PP FF TH DD KK CH SS NN RR AA EE II OO UU) + blink, brows, smile, squint… as morphs.
+2. `scripts/gestos.py` / `gestos.sh` → one shared gesture library per sex (idle, listen, talk1-4, nervous, sad, angry, nod…). Choose windows with measured hand movement; load it once for all characters.
+3. `node scripts/optimiza-persona.mjs in.glb out.glb` → 2K head texture, 1K rest, meshopt.
+4. `python scripts/visemas.py <wav2vec2 phoneme CTC model> <voice folder>` → `visemas.json` with which sound is heard and when, per recording. Without audio, derive lips from the text (`ejemplos/labios.ts`).
+5. Runtime: `ejemplos/actor.ts` cross-fades talk clips by mood while the voice plays and listen clips otherwise, and adds gaze to camera, saccades, blinks, brow accents and visemes (≈20 ms lead, "A" at 60 %). Always restore a bone before adding an offset to it (`Hueso.suelta()`).
+Frame the camera by the measured head height of each person, wide enough to see the hands.
