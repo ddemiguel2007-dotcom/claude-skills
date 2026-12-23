@@ -21,3 +21,4 @@ Para añadir una: carpeta `skills/<nombre>/SKILL.md`, o una línea en `external.
 | chatterbox-tts | Voces naturales y clonación de voz offline en 23 idiomas (español incluido), con verificación por Whisper |
 | rocketbox-avatars | Personas 3D realistas (Microsoft Rocketbox, MIT) a GLB animado para three.js |
 | qwen3-tts | Voces inventadas con una descripción o clonadas, offline, en 10 idiomas; flojo en español de España si se diseña la voz |
+| pocket-tts-castellano | Voces en español de España, offline y sin tarjeta gráfica, comprobando palabras y acento |
