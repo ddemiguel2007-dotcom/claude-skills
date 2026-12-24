@@ -46,4 +46,6 @@ npx @gltf-transform/cli optimize objeto1.glb final.glb --compress meshopt --text
 
 Créditos que hay que poner: Idol (Speridlabs, Apache 2.0) e Idol Turbo (Apache 2.0).
 
-Si `malla.py` deja huecos, baja `--votos` (24 → 21) o `--iso`. Si rellena un hueco que debe existir (una taza, un cesto), sube `--votos` a 26.
+Si `malla.py` deja huecos, usa `--votos 21 --iso .12` (así se arregló una bota). Si rellena un hueco que debe existir (una taza, un cesto), sube `--votos` a 26.
+`--espejo` saca el reflejo: el otro zapato o guante del par.
+Los objetos rojos o cromados con brillos fuertes (una batidora, por ejemplo) suelen salir rotos por detrás: mira siempre las cuatro caras con `foto.py` y descarta los que no valgan.

@@ -6,7 +6,7 @@ from plyfile import PlyData; from scipy import ndimage as nd; from scipy.spatial
 p = argparse.ArgumentParser(); p.add_argument("ply"); p.add_argument("glb")
 for k, d in (("caras", 8000), ("tex", 1024), ("res", 224), ("votos", 24)): p.add_argument("--" + k, type=int, default=d)
 for k, d in (("alto", 0), ("rugosidad", .7), ("metal", 0), ("giro", 0), ("iso", .35)): p.add_argument("--" + k, type=float, default=d)
-a = p.parse_args(); v = PlyData.read(a.ply)["vertex"].data
+p.add_argument("--espejo", action="store_true", help="refleja: el otro zapato del par"); a = p.parse_args(); v = PlyData.read(a.ply)["vertex"].data
 g = lambda *n: np.stack([v[k] for k in n], 1).astype(np.float32)
 op = 1 / (1 + np.exp(-v["opacity"])); ok = op > .12
 X = g("x", "y", "z")[ok] * [1, -1, -1]          # el PLY guarda la Y hacia abajo (visores 3DGS); aquí, Y hacia arriba
@@ -61,6 +61,7 @@ img = np.zeros((T, T, 3), np.float32); img[hay] = col; _, (iy, ix) = nd.distance
 im = Image.fromarray((np.clip(img, 0, 1) * 255 + .5).astype(np.uint8))
 r = np.radians(a.giro - 90); G = np.array([[np.cos(r), 0, np.sin(r)], [0, 1, 0], [-np.sin(r), 0, np.cos(r)]]); P, N = P @ G.T, N @ G.T
 P = P - [(P[:, 0].min() + P[:, 0].max()) / 2, P[:, 1].min(), (P[:, 2].min() + P[:, 2].max()) / 2]
+if a.espejo: P[:, 0] *= -1; N[:, 0] *= -1; F2 = F2[:, ::-1]
 if a.alto: P *= a.alto / P[:, 1].max()
 mat = trimesh.visual.material.PBRMaterial(baseColorTexture=im, metallicFactor=a.metal, roughnessFactor=a.rugosidad)
 uv2 = uv.copy(); uv2[:, 1] = 1 - uv2[:, 1]        # trimesh invierte V al exportar
